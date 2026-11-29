@@ -171,6 +171,20 @@ mod-morph はトリガーの Ctrl をレポートからマスクするので、�
 
 Factory レイヤーだけ左パッドがポインタに変わるのはテンプレートのまま。レイヤー別の子ノードは `input-processors` を丸ごと差し替えるので、そこでは scroll mapper ごと外れる。
 
+## go60.conf
+
+左右共通の Kconfig。テンプレートでは空だが、1 行だけ足している (2026-11-29)。
+
+```
+CONFIG_USB_NRFX_EVT_QUEUE_SIZE=64
+```
+
+**左手側が USB から落ち、ケーブルを抜き差しするまで戻らない不具合への対処。** 症状は「キーは一切効かないが Magic キーで LED は光る」「電源の入れ直しでは直らず、USB の抜き差しで直る」。Mac 側のログには `Go60 Left ... endpoint 0x81: transaction error` が続いたあと `reset API call` で破棄された記録が残る。
+
+仕組みは [moergo-sc/zmk#46](https://github.com/moergo-sc/zmk/pull/46) の説明による。左手側は `CONFIG_ZMK_USB_BOOT` のために nRF の USB ドライバが 1ms ごとにイベントを積み、既定の 32 個のキューがあふれるとドライバが USB を止めて初期化し直す。再開のきっかけは「USB の給電が現れた」イベントだけなので、挿さったままだと止まり続ける。64 は上限値。
+
+⚠️ **離席後に起きる落ち方に効くかは未検証。** #46 が確かめたのは起動直後の落ち方だけで、64 でもあふれる余地は残ると書かれている。#46 が取り込まれた版に `ZMK_REF` を上げたら、この行は消してよい。
+
 ## Build
 
 ローカルにツールチェーンは入れない。`.config/zmk/**` を変えて push すると `.github/workflows/zmk-go60.yml` が nix でビルドし、artifact `go60.uf2` を出す。Actions の該当 run から落とす (`gh run download` でもよい)。

@@ -32,3 +32,5 @@ alias gnah='git nah'
 alias grs='git reset --soft'
 alias vg='gh pr view --web'
 alias lg='lazygit'
+
+alias prq='gh search prs --review-requested=@me --state=open'

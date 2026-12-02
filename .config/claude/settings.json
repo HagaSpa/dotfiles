@@ -63,11 +63,15 @@
       "~/Desktop"
     ]
   },
-  "model": "opus",
+  "model": "fable",
   "enableAllProjectMcpServers": true,
   "enabledMcpjsonServers": [
     "atlassian"
   ],
+  "skillOverrides": {
+    "find-skills": "off",
+    "commit-and-push": "off"
+  },
   "hooks": {
     "Notification": [
       {
@@ -109,7 +113,8 @@
     "crit@crit": true,
     "clangd-lsp@claude-plugins-official": false,
     "gopls-lsp@claude-plugins-official": true,
-    "swift-lsp@claude-plugins-official": false
+    "swift-lsp@claude-plugins-official": false,
+    "platform@olta-plugin-market": true
   },
   "extraKnownMarketplaces": {
     "crit": {
@@ -129,9 +134,5 @@
   "tui": "default",
   "switchModelsOnFlag": false,
   "skipAutoPermissionPrompt": true,
-  "showThinkingSummary": true,
-  "skillOverrides": {
-    "find-skills": "off",
-    "commit-and-push": "off"
-  }
+  "showThinkingSummary": true
 }

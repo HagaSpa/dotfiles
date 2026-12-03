@@ -40,7 +40,7 @@ jobs:
         nix_path: nixpkgs=channel:nixos-22.05
 
     - name: Use MoErgo binary cache
-      uses: cachix/cachix-action@v17
+      uses: cachix/cachix-action@v18
       with:
         name: moergo-glove80-zmk-dev
         skipPush: true

@@ -37,6 +37,10 @@ entries=(
   "docs/terminal-workflow.md:~/.config/tmux/terminal-workflow.md"
   ".config/claude/settings.json:~/.claude/settings.json"
   ".config/claude/commands:~/.claude/commands"
+  ".config/claude/skills/learn-phase:~/.claude/skills/learn-phase"
+  ".config/claude/skills/learn-step:~/.claude/skills/learn-step"
+  ".config/claude/skills/learn-review:~/.claude/skills/learn-review"
+  ".config/claude/skills/learn-close:~/.claude/skills/learn-close"
 )
 
 to_pair() {
